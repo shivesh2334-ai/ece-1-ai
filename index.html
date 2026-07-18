@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ECE First Year Hub — BTech India</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap');
+
+:root {
+  --bg:       #05080F;
+  --surface:  #0C1220;
+  --card:     #111827;
+  --card2:    #161F30;
+  --border:   #1E2D45;
+  --border2:  #253349;
+  --sky:      #38BDF8;   /* signal-blue — main accent  */
+  --emerald:  #34D399;   /* circuit-green — secondary  */
+  --amber:    #FBBF24;   /* oscilloscope-amber         */
+  --rose:     #FB7185;   /* alert/warning              */
+  --text:     #E2EAF4;
+  --muted:    #64748B;
+  --dimmed:   #334155;
+  --mono:     'JetBrains Mono', monospace;
+  --sans:     'Inter', sans-serif;
+  --serif:    'Fraunces', Georgia, serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── PCB trace background ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(56,189,248,.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(52,211,153,.05) 0%, transparent 50%),
+    linear-gradient(rgba(30,45,69,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,45,69,.5) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,48px 48px,48px 48px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:60px;
+  background:rgba(5,8,15,.88);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
+}
+.nav-brand{
+  display:flex;align-items:center;gap:.75rem;
+  font-weight:700;font-size:.95rem;letter-spacing:-.01em;
+}
+.nav-chip{
+  background:linear-gradient(135deg,var(--sky),var(--emerald));
+  color:#000;font-family:var(--mono);font-size:.65rem;font-weight:700;
+  padding:.3rem .6rem;border-radius:6px;letter-spacing:.03em;
+}
+.nav-links{display:flex;gap:1.75rem;}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:.82rem;font-weight:500;
+  transition:color .15s;
+}
+.nav-links a:hover{color:var(--text);}
+.nav-gh{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.8rem;font-weight:600;
+  color:var(--sky);text-decoration:none;
+  border:1px solid rgba(56,189,248,.3);
+  padding:.35rem .85rem;border-radius:6px;
+  transition:background .2s;
+}
+.nav-gh:hover{background:rgba(56,189,248,.08);}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  max-width:860px;margin:0 auto;
+  padding:6rem 2rem 4rem;
+  text-align:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--mono);font-size:.7rem;
+  color:var(--emerald);letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid rgba(52,211,153,.25);
+  padding:.35rem 1rem;border-radius:999px;
+  margin-bottom:2rem;
+}
+.hero-badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--emerald);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+h1.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,6vw,4.2rem);
+  font-weight:700;line-height:1.08;
+  letter-spacing:-.02em;
+  margin-bottom:1.5rem;
+  color:#fff;
+}
+h1.hero-title .hl{
+  font-style:italic;
+  background:linear-gradient(100deg,var(--sky) 0%,var(--emerald) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);
+  max-width:560px;margin:0 auto 3rem;
+  line-height:1.7;
+}
+
+/* ── QUERY INTERFACE ── */
+.query-wrap{
+  position:relative;z-index:1;
+  max-width:780px;margin:0 auto 2rem;
+  padding:0 2rem;
+}
+.query-box{
+  display:flex;
+  background:var(--card);
+  border:1.5px solid var(--border2);
+  border-radius:14px;
+  overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.query-box:focus-within{
+  border-color:var(--sky);
+  box-shadow:0 0 0 3px rgba(56,189,248,.1);
+}
+#qInput{
+  flex:1;background:transparent;border:none;outline:none;
+  color:var(--text);font-family:var(--sans);font-size:.95rem;
+  padding:1.1rem 1.4rem;
+}
+#qInput::placeholder{color:var(--dimmed);}
+#qBtn{
+  background:linear-gradient(135deg,var(--sky),#0EA5E9);
+  color:#000;border:none;
+  font-family:var(--sans);font-weight:700;font-size:.85rem;
+  padding:0 1.75rem;cursor:pointer;
+  transition:opacity .2s,transform .1s;
+  white-space:nowrap;letter-spacing:.01em;
+}
+#qBtn:hover{opacity:.9;}
+#qBtn:active{transform:scale(.97);}
+
+.chips{
+  display:flex;flex-wrap:wrap;gap:.5rem;
+  margin-top:.9rem;justify-content:center;
+}
+.chip{
+  font-size:.75rem;font-family:var(--mono);
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--muted);
+  padding:.28rem .7rem;border-radius:6px;
+  cursor:pointer;transition:all .15s;
+}
+.chip:hover{
+  background:rgba(56,189,248,.08);
+  border-color:rgba(56,189,248,.4);
+  color:var(--sky);
+}
+
+/* ── ANSWER PANEL ── */
+#answerPanel{
+  max-width:780px;margin:0 auto 3rem;
+  padding:0 2rem;display:none;
+}
+.answer-card{
+  background:var(--card);
+  border:1.5px solid var(--border2);
+  border-radius:14px;overflow:hidden;
+}
+.answer-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem 1.25rem;
+  background:rgba(56,189,248,.06);
+  border-bottom:1px solid var(--border);
+}
+.answer-label{
+  font-family:var(--mono);font-size:.65rem;
+  color:var(--sky);text-transform:uppercase;letter-spacing:.1em;
+}
+.answer-close{
+  background:none;border:none;color:var(--muted);
+  cursor:pointer;font-size:1rem;line-height:1;
+}
+.answer-close:hover{color:var(--text);}
+#answerBody{
+  padding:1.5rem;
+  font-size:.9rem;line-height:1.75;
+  color:var(--muted);
+}
+#answerBody h3{
+  font-size:1rem;font-weight:700;
+  color:var(--text);margin:1.1rem 0 .5rem;
+}
+#answerBody h3:first-child{margin-top:0;}
+#answerBody ul{list-style:none;padding:0;}
+#answerBody ul li{
+  padding:.35rem 0 .35rem 1.2rem;
+  position:relative;
+  border-bottom:1px solid rgba(255,255,255,.03);
+}
+#answerBody ul li::before{
+  content:'›';
+  position:absolute;left:0;
+  color:var(--sky);font-weight:700;
+}
+#answerBody strong{color:var(--text);}
+#answerBody a{color:var(--sky);text-decoration:none;}
+#answerBody a:hover{text-decoration:underline;}
+#answerBody p{margin-bottom:.75rem;}
+
+/* ── STATS ROW ── */
+.stats-row{
+  position:relative;z-index:1;
+  max-width:860px;margin:0 auto 5rem;
+  padding:0 2rem;
+}
+.stats-inner{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+}
+.stat-cell{
+  padding:1.5rem;text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat-cell:last-child{border-right:none;}
+.stat-n{
+  font-family:var(--mono);font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--sky),var(--emerald));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  display:block;
+}
+.stat-l{font-size:.75rem;color:var(--muted);margin-top:.3rem;}
+
+/* ── SECTION WRAPPER ── */
+.sec{
+  position:relative;z-index:1;
+  max-width:1080px;margin:0 auto 6rem;
+  padding:0 2rem;
+}
+.sec-hd{
+  display:flex;align-items:baseline;gap:1rem;
+  margin-bottom:2rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.sec-hd h2{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;}
+.sec-tag{
+  font-family:var(--mono);font-size:.65rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  padding:.2rem .65rem;border-radius:5px;
+}
+.tag-sky{background:rgba(56,189,248,.12);color:var(--sky);}
+.tag-green{background:rgba(52,211,153,.12);color:var(--emerald);}
+.tag-amber{background:rgba(251,191,36,.12);color:var(--amber);}
+
+.sem-label{
+  font-family:var(--mono);font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:1rem;margin-top:2rem;
+}
+.sem-label:first-of-type{margin-top:0;}
+
+/* ── SUBJECT CARDS ── */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:1rem;}
+
+.subj-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;
+  transition:border-color .2s,transform .2s;
+}
+.subj-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+
+.subj-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;margin-bottom:.9rem;
+}
+.subj-type{
+  font-family:var(--mono);font-size:.62rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;
+  padding:.18rem .55rem;border-radius:4px;
+  margin-bottom:.65rem;display:inline-block;
+}
+.subj-card h3{font-size:.95rem;font-weight:700;margin-bottom:.4rem;}
+.subj-card p{font-size:.8rem;color:var(--muted);line-height:1.5;}
+.subj-card ul{list-style:none;margin-top:.75rem;}
+.subj-card ul li{
+  font-size:.77rem;color:var(--muted);
+  padding:.22rem 0;
+  display:flex;align-items:flex-start;gap:.45rem;
+  border-top:1px solid rgba(255,255,255,.03);
+}
+.subj-card ul li span.arr{color:var(--sky);flex-shrink:0;font-size:.7rem;margin-top:.1rem;}
+
+/* ── RESOURCE CARDS ── */
+.res-card{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem 1.4rem;
+  transition:border-color .2s;
+}
+.res-card:hover{border-color:rgba(56,189,248,.3);}
+.res-ico{
+  width:42px;height:42px;flex-shrink:0;
+  border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;
+}
+.res-card h4{font-size:.92rem;font-weight:700;margin-bottom:.2rem;}
+.res-card p{font-size:.8rem;color:var(--muted);line-height:1.45;margin-bottom:.5rem;}
+.res-link{
+  font-size:.75rem;font-family:var(--mono);
+  color:var(--sky);text-decoration:none;
+}
+.res-link:hover{text-decoration:underline;}
+.res-pill{
+  display:inline-block;font-size:.6rem;font-family:var(--mono);
+  font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  padding:.15rem .5rem;border-radius:4px;margin-left:.5rem;
+  background:rgba(52,211,153,.12);color:var(--emerald);
+}
+
+/* ── BOOKS ── */
+.book-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.3rem 1.4rem;
+  display:flex;gap:1rem;align-items:flex-start;
+  transition:border-color .2s;
+}
+.book-card:hover{border-color:rgba(251,191,36,.3);}
+.book-spine{
+  width:8px;flex-shrink:0;
+  border-radius:4px;align-self:stretch;min-height:60px;
+}
+.book-card h4{font-size:.9rem;font-weight:700;margin-bottom:.2rem;}
+.book-card .book-auth{font-size:.78rem;color:var(--sky);margin-bottom:.3rem;font-family:var(--mono);}
+.book-card p{font-size:.78rem;color:var(--muted);line-height:1.4;}
+
+/* ── ROADMAP ── */
+.roadmap{display:flex;flex-direction:column;}
+.rm-item{display:flex;gap:1.5rem;position:relative;}
+.rm-item::after{
+  content:'';position:absolute;
+  left:19px;top:50px;bottom:-1rem;
+  width:1.5px;background:var(--border);
+}
+.rm-item:last-child::after{display:none;}
+
+.rm-node{
+  width:40px;height:40px;flex-shrink:0;
+  border-radius:50%;
+  background:var(--card);
+  border:1.5px solid var(--sky);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.75rem;font-weight:700;
+  color:var(--sky);margin-top:1.5rem;
+  position:relative;z-index:1;
+}
+.rm-node.done{background:rgba(56,189,248,.1);}
+
+.rm-body{
+  flex:1;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem 1.4rem;
+  margin-bottom:1.25rem;
+  transition:border-color .2s;
+}
+.rm-body:hover{border-color:var(--border2);}
+.rm-period{
+  font-family:var(--mono);font-size:.65rem;font-weight:700;
+  color:var(--amber);text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:.4rem;
+}
+.rm-body h3{font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+.rm-body p{font-size:.83rem;color:var(--muted);line-height:1.55;margin-bottom:.75rem;}
+.rm-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.rm-tag{
+  font-size:.7rem;background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--muted);padding:.2rem .6rem;border-radius:5px;
+}
+
+/* ── CAREER PATHS ── */
+.career-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
+.career-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem;text-align:center;
+  transition:border-color .2s,transform .2s;cursor:default;
+}
+.career-card:hover{border-color:rgba(52,211,153,.35);transform:translateY(-2px);}
+.career-emoji{font-size:2rem;margin-bottom:.6rem;display:block;}
+.career-card h4{font-size:.85rem;font-weight:700;margin-bottom:.3rem;}
+.career-card p{font-size:.74rem;color:var(--muted);line-height:1.4;}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  text-align:center;padding:2.5rem 2rem;
+  color:var(--muted);font-size:.78rem;line-height:1.8;
+}
+footer a{color:var(--sky);text-decoration:none;}
+footer strong{color:var(--text);}
+
+/* ── LOADING ── */
+.dots{display:inline-flex;gap:5px;align-items:center;}
+.dots span{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--sky);
+  animation:db 1.2s ease-in-out infinite;
+  display:inline-block;
+}
+.dots span:nth-child(2){animation-delay:.2s;}
+.dots span:nth-child(3){animation-delay:.4s;}
+@keyframes db{0%,80%,100%{opacity:.15}40%{opacity:1}}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fade{animation:fadeIn .3s ease forwards;}
+
+@media(max-width:700px){
+  .nav-links,.nav-gh{display:none;}
+  h1.hero-title{font-size:2.2rem;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .stat-cell:nth-child(2){border-right:none;}
+  .stat-cell:nth-child(3){border-right:1px solid var(--border);}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .career-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-chip">ECE</div>
+    <span>BTech First Year Hub</span>
+  </div>
+  <div class="nav-links">
+    <a href="#syllabus">Syllabus</a>
+    <a href="#resources">Resources</a>
+    <a href="#books">Books</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <a class="nav-gh" href="https://github.com/shivesh2334-ai" target="_blank">
+    ⭐ GitHub
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    BTech ECE · 1st Year · India · 2024–25
+  </div>
+  <h1 class="hero-title">
+    Everything you need to<br>
+    <span class="hl">ace ECE First Year</span>
+  </h1>
+  <p class="hero-sub">
+    AI-powered study companion for BTech ECE students across India.
+    Ask about syllabus, books, free resources, or career roadmaps — and get instant answers.
+  </p>
+</section>
+
+<!-- QUERY BOX -->
+<div class="query-wrap">
+  <div class="query-box">
+    <input id="qInput" type="text"
+      placeholder="Ask anything… e.g. 'Syllabus for Sem 1', 'Best books for Digital Logic', 'GATE preparation tips'" />
+    <button id="qBtn" onclick="ask()">Ask AI →</button>
+  </div>
+  <div class="chips">
+    <span class="chip" onclick="q('Complete 1st year ECE syllabus semester wise')">📋 Syllabus</span>
+    <span class="chip" onclick="q('Best textbooks for ECE 1st year India')">📚 Books</span>
+    <span class="chip" onclick="q('All free online resources for ECE 1st year')">🌐 Free Resources</span>
+    <span class="chip" onclick="q('How to prepare for GATE ECE from first year')">🎯 GATE Prep</span>
+    <span class="chip" onclick="q('Important topics in Basic Electronics for exams')">🔌 Electronics</span>
+    <span class="chip" onclick="q('Career roadmap and placement guide for ECE students')">💼 Placements</span>
+    <span class="chip" onclick="q('Best YouTube channels for ECE 1st year students')">▶ YouTube</span>
+    <span class="chip" onclick="q('How to score high marks in Engineering Mathematics')">📐 Maths Tips</span>
+  </div>
+</div>
+
+<!-- ANSWER PANEL -->
+<div id="answerPanel">
+  <div class="answer-card">
+    <div class="answer-header">
+      <span class="answer-label">⚡ AI Answer</span>
+      <button class="answer-close" onclick="closeAnswer()">✕</button>
+    </div>
+    <div id="answerBody"></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stats-inner">
+    <div class="stat-cell">
+      <span class="stat-n">10</span>
+      <div class="stat-l">Core Subjects</div>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-n">40+</span>
+      <div class="stat-l">Free Resources</div>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-n">2</span>
+      <div class="stat-l">Semesters Covered</div>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-n">8+</span>
+      <div class="stat-l">Career Paths</div>
+    </div>
+  </div>
+</div>
+
+<!-- SYLLABUS -->
+<section class="sec" id="syllabus">
+  <div class="sec-hd">
+    <h2>1st Year Syllabus</h2>
+    <span class="sec-tag tag-sky">AICTE 2024 · All Major Universities</span>
+  </div>
+
+  <p style="font-size:.83rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6;">
+    Covers VTU, Anna University, JNTU, Mumbai University, MAKAUT, RTU, and affiliated colleges.
+    Core structure is standardized; minor variations exist per university. Always verify with your official syllabus.
+  </p>
+
+  <div class="sem-label" style="color:var(--sky);">— Semester 1</div>
+  <div class="grid-3" style="margin-bottom:2rem;">
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(56,189,248,.1);">📐</div>
+      <span class="subj-type" style="background:rgba(56,189,248,.1);color:var(--sky);">Mathematics</span>
+      <h3>Engineering Mathematics I</h3>
+      <p>Differential calculus, matrices, eigen values, and sequences</p>
+      <ul>
+        <li><span class="arr">›</span>Limits, Continuity, Derivatives</li>
+        <li><span class="arr">›</span>Taylor & Maclaurin Series</li>
+        <li><span class="arr">›</span>Partial Differentiation, Maxima/Minima</li>
+        <li><span class="arr">›</span>Linear Algebra & Eigenvalues</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(52,211,153,.1);">⚛️</div>
+      <span class="subj-type" style="background:rgba(52,211,153,.1);color:var(--emerald);">Science</span>
+      <h3>Engineering Physics</h3>
+      <p>Quantum mechanics, optics, lasers, semiconductors & fiber optics</p>
+      <ul>
+        <li><span class="arr">›</span>Wave-Particle Duality, Schrödinger Eq.</li>
+        <li><span class="arr">›</span>Lasers — Types, Properties, Applications</li>
+        <li><span class="arr">›</span>Optical Fiber — Modes, Losses, NA</li>
+        <li><span class="arr">›</span>Semiconductor Physics & Band Theory</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(251,191,36,.1);">💡</div>
+      <span class="subj-type" style="background:rgba(251,191,36,.1);color:var(--amber);">Core</span>
+      <h3>Basic Electrical Engineering</h3>
+      <p>DC/AC circuits, machines, transformers — the bedrock of ECE</p>
+      <ul>
+        <li><span class="arr">›</span>KVL, KCL, Thevenin, Norton, Superposition</li>
+        <li><span class="arr">›</span>AC Circuits, Phasors, Power Factor</li>
+        <li><span class="arr">›</span>Transformers — Ideal & Practical</li>
+        <li><span class="arr">›</span>Three-Phase Systems, Induction Motors</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(251,113,133,.1);">💻</div>
+      <span class="subj-type" style="background:rgba(251,113,133,.1);color:var(--rose);">Programming</span>
+      <h3>Programming (C Language)</h3>
+      <p>Structured programming in C — foundation for embedded systems & DSP</p>
+      <ul>
+        <li><span class="arr">›</span>Data Types, Operators, Control Structures</li>
+        <li><span class="arr">›</span>Functions, Recursion, Scope</li>
+        <li><span class="arr">›</span>Arrays, Pointers, Strings</li>
+        <li><span class="arr">›</span>Structures, File Handling</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(167,139,250,.1);">🗣️</div>
+      <span class="subj-type" style="background:rgba(167,139,250,.1);color:#A78BFA;">Communication</span>
+      <h3>English for Engineers</h3>
+      <p>Technical writing, presentations, and professional communication</p>
+      <ul>
+        <li><span class="arr">›</span>Technical Report Writing</li>
+        <li><span class="arr">›</span>Group Discussions & Interviews</li>
+        <li><span class="arr">›</span>Email Etiquette & Presentations</li>
+        <li><span class="arr">›</span>Grammar & Vocabulary for STEM</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(56,189,248,.08);">🔬</div>
+      <span class="subj-type" style="background:rgba(56,189,248,.08);color:var(--sky);">Lab</span>
+      <h3>Physics & BEE Lab</h3>
+      <p>Experiments reinforcing lecture concepts with hands-on measurement</p>
+      <ul>
+        <li><span class="arr">›</span>Diode & Transistor Characteristics</li>
+        <li><span class="arr">›</span>RLC Resonance, Impedance</li>
+        <li><span class="arr">›</span>Laser Diffraction, Newton's Rings</li>
+        <li><span class="arr">›</span>Transformer & Motor Tests</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sem-label" style="color:var(--emerald);">— Semester 2</div>
+  <div class="grid-3">
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(56,189,248,.1);">∫</div>
+      <span class="subj-type" style="background:rgba(56,189,248,.1);color:var(--sky);">Mathematics</span>
+      <h3>Engineering Mathematics II</h3>
+      <p>Integral calculus, ODEs, Laplace & Fourier transforms</p>
+      <ul>
+        <li><span class="arr">›</span>Multiple Integrals, Line & Surface Integrals</li>
+        <li><span class="arr">›</span>ODE: 1st & 2nd order, exact equations</li>
+        <li><span class="arr">›</span>Laplace Transforms & Applications</li>
+        <li><span class="arr">›</span>Fourier Series & Transforms</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(52,211,153,.1);">🔌</div>
+      <span class="subj-type" style="background:rgba(52,211,153,.1);color:var(--emerald);">Core ECE</span>
+      <h3>Basic Electronics Engineering</h3>
+      <p>Diodes, BJTs, FETs, amplifiers & intro to logic — ECE identity begins here</p>
+      <ul>
+        <li><span class="arr">›</span>PN Diode, Zener, LED, Photodiode</span></li>
+        <li><span class="arr">›</span>Rectifiers, Filters, Voltage Regulators</li>
+        <li><span class="arr">›</span>BJT & MOSFET — Characteristics, Biasing</li>
+        <li><span class="arr">›</span>Logic Gates & Boolean Algebra</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(251,191,36,.1);">🔢</div>
+      <span class="subj-type" style="background:rgba(251,191,36,.1);color:var(--amber);">Digital</span>
+      <h3>Digital Logic Design</h3>
+      <p>Number systems, combinational & sequential circuits, minimization</p>
+      <ul>
+        <li><span class="arr">›</span>Binary, Hex, BCD, Gray codes</li>
+        <li><span class="arr">›</span>K-Map Minimization, SOP & POS</li>
+        <li><span class="arr">›</span>MUX, DEMUX, Encoders, Decoders</li>
+        <li><span class="arr">›</span>Flip-Flops, Counters, Registers</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(251,113,133,.1);">📡</div>
+      <span class="subj-type" style="background:rgba(251,113,133,.1);color:var(--rose);">Circuits</span>
+      <h3>Network Analysis</h3>
+      <p>Circuit theorems, two-port networks, and transient response</p>
+      <ul>
+        <li><span class="arr">›</span>Mesh & Node Analysis</li>
+        <li><span class="arr">›</span>Thevenin, Norton, Max Power Transfer</li>
+        <li><span class="arr">›</span>Two-Port Z, Y, H, ABCD Parameters</li>
+        <li><span class="arr">›</span>Transient Analysis via Laplace</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(52,211,153,.08);">🌱</div>
+      <span class="subj-type" style="background:rgba(52,211,153,.08);color:var(--emerald);">EVS</span>
+      <h3>Environmental Science</h3>
+      <p>Ecosystems, pollution, green engineering & sustainability awareness</p>
+      <ul>
+        <li><span class="arr">›</span>Ecosystems & Biodiversity</li>
+        <li><span class="arr">›</span>Air, Water, Soil & E-Waste Pollution</li>
+        <li><span class="arr">›</span>Green & Sustainable Technologies</li>
+        <li><span class="arr">›</span>Environmental Laws & Policies (India)</li>
+      </ul>
+    </div>
+
+    <div class="subj-card">
+      <div class="subj-icon" style="background:rgba(167,139,250,.08);">⚙️</div>
+      <span class="subj-type" style="background:rgba(167,139,250,.08);color:#A78BFA;">Lab</span>
+      <h3>Electronics & C Programming Lab</h3>
+      <p>Simulation + breadboard + coding — the trio that builds real ECE intuition</p>
+      <ul>
+        <li><span class="arr">›</span>Diode, Transistor, Op-Amp Circuits</li>
+        <li><span class="arr">›</span>Multisim / Proteus Simulation</li>
+        <li><span class="arr">›</span>Logic Gate Verification</li>
+        <li><span class="arr">›</span>C Programs — Sorting, Searching, Files</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FREE RESOURCES -->
+<section class="sec" id="resources">
+  <div class="sec-hd">
+    <h2>Free Online Resources</h2>
+    <span class="sec-tag tag-green">Curated · 100% Free</span>
+  </div>
+
+  <p style="font-size:.83rem;color:var(--muted);margin-bottom:1.5rem;">
+    Grouped by type. All links are freely accessible — no paywalls, no subscriptions required.
+  </p>
+
+  <!-- Video Lectures -->
+  <div class="sem-label" style="color:var(--sky);margin-top:0;">🎥 Video Lecture Platforms</div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(255,0,0,.12);">▶️</div>
+      <div>
+        <h4>NPTEL — IIT / IISc <span class="res-pill">Best Overall</span></h4>
+        <p>India's gold standard for free engineering education. Lecture series by IIT professors for every ECE subject, with proctored certification exams.</p>
+        <a class="res-link" href="https://nptel.ac.in" target="_blank">nptel.ac.in →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(56,189,248,.12);">🎓</div>
+      <div>
+        <h4>MIT OpenCourseWare</h4>
+        <p>Free MIT course materials — lecture notes, exams, and video for circuits, signals, and semiconductor devices.</p>
+        <a class="res-link" href="https://ocw.mit.edu" target="_blank">ocw.mit.edu →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(255,70,0,.1);">📺</div>
+      <div>
+        <h4>Neso Academy <span class="res-pill">India Favourite</span></h4>
+        <p>YouTube channel by Indian educators dedicated to ECE. Covers Digital Electronics, Network Theory, and EDC comprehensively.</p>
+        <a class="res-link" href="https://youtube.com/@nesoacademy" target="_blank">youtube.com/@nesoacademy →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(52,211,153,.12);">🧮</div>
+      <div>
+        <h4>Khan Academy — Maths & Physics</h4>
+        <p>Build your calculus, linear algebra, and physics foundations at zero cost. Perfect gap-filler before or during 1st year.</p>
+        <a class="res-link" href="https://www.khanacademy.org" target="_blank">khanacademy.org →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(251,191,36,.12);">🖥️</div>
+      <div>
+        <h4>CS50 — Harvard (edX) <span class="res-pill">Best for C</span></h4>
+        <p>World's most popular intro CS course. Teaches C and computational thinking — perfect for ECE Programming subject.</p>
+        <a class="res-link" href="https://cs50.harvard.edu" target="_blank">cs50.harvard.edu →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(167,139,250,.12);">📡</div>
+      <div>
+        <h4>All About Circuits (Video + Text)</h4>
+        <p>Free textbook-quality lessons on DC, AC, and semiconductor electronics. One of the best non-NPTEL resources for circuit theory.</p>
+        <a class="res-link" href="https://www.allaboutcircuits.com" target="_blank">allaboutcircuits.com →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulation Tools -->
+  <div class="sem-label" style="color:var(--emerald);">🔬 Simulation & Practice Tools</div>
+  <div class="grid-2" style="margin-bottom:2rem;">
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(56,189,248,.12);">⚡</div>
+      <div>
+        <h4>Falstad Circuit Simulator <span class="res-pill">Browser</span></h4>
+        <p>No install required. Simulate and visualise AC/DC circuits, transistor behaviour, and logic gates live in your browser.</p>
+        <a class="res-link" href="https://www.falstad.com/circuit/" target="_blank">falstad.com/circuit →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(52,211,153,.12);">🔌</div>
+      <div>
+        <h4>Tinkercad Circuits — Autodesk</h4>
+        <p>Build and simulate Arduino + basic circuits in browser. Great for lab preparation and understanding component behaviour before lab day.</p>
+        <a class="res-link" href="https://www.tinkercad.com" target="_blank">tinkercad.com →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(251,191,36,.12);">🔢</div>
+      <div>
+        <h4>Logisim Evolution</h4>
+        <p>Free desktop digital logic simulator. Design and test combinational & sequential circuits graphically — ideal for DLD subject.</p>
+        <a class="res-link" href="https://github.com/logisim-evolution/logisim-evolution" target="_blank">github.com/logisim-evolution →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(251,113,133,.12);">📐</div>
+      <div>
+        <h4>WolframAlpha</h4>
+        <p>Solve integrals, verify circuit analysis, simplify Boolean expressions, and compute Laplace transforms instantly.</p>
+        <a class="res-link" href="https://www.wolframalpha.com" target="_blank">wolframalpha.com →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Repos -->
+  <div class="sem-label" style="color:var(--amber);">📂 Notes, PDFs & Practice</div>
+  <div class="grid-2">
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(56,189,248,.12);">📄</div>
+      <div>
+        <h4>Electronics Tutorials</h4>
+        <p>Detailed text + diagram tutorials on every ECE concept. Excellent for quick pre-exam revision and concept clarification.</p>
+        <a class="res-link" href="https://www.electronics-tutorials.ws" target="_blank">electronics-tutorials.ws →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(52,211,153,.12);">💬</div>
+      <div>
+        <h4>GateOverflow — Practice Problems <span class="res-pill">Exam Prep</span></h4>
+        <p>Thousands of GATE ECE previous year questions with community-verified solutions. Start from 2nd semester for a competitive edge.</p>
+        <a class="res-link" href="https://gateoverflow.in" target="_blank">gateoverflow.in →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(251,191,36,.12);">🌐</div>
+      <div>
+        <h4>GeeksforGeeks — CS & ECE</h4>
+        <p>Programming tutorials, digital logic explanations, and data structures with solved practice problems side-by-side.</p>
+        <a class="res-link" href="https://www.geeksforgeeks.org" target="_blank">geeksforgeeks.org →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(167,139,250,.12);">📖</div>
+      <div>
+        <h4>Studocu India</h4>
+        <p>Student-uploaded notes, solved papers, and lab manuals from Indian universities — search your university directly.</p>
+        <a class="res-link" href="https://www.studocu.com/in" target="_blank">studocu.com/in →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(56,189,248,.1);">🏛️</div>
+      <div>
+        <h4>VTU e-Learning / University Portals</h4>
+        <p>Official university portals offer free notes, question papers, and lab manuals. Check your own university's LMS first.</p>
+        <a class="res-link" href="https://vtu.ac.in/elearning/" target="_blank">vtu.ac.in/elearning →</a>
+      </div>
+    </div>
+
+    <div class="res-card">
+      <div class="res-ico" style="background:rgba(52,211,153,.1);">🤖</div>
+      <div>
+        <h4>PhET Interactive Simulations — CU Boulder</h4>
+        <p>Free research-based physics & circuit simulations from University of Colorado. Visual, interactive, and scientifically accurate.</p>
+        <a class="res-link" href="https://phet.colorado.edu" target="_blank">phet.colorado.edu →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section class="sec" id="books">
+  <div class="sec-hd">
+    <h2>Recommended Textbooks</h2>
+    <span class="sec-tag tag-amber">Standard References</span>
+  </div>
+  <div class="grid-2">
+
+    <div class="book-card">
+      <div class="book-spine" style="background:var(--sky);"></div>
+      <div>
+        <h4>Higher Engineering Mathematics</h4>
+        <div class="book-auth">B.S. Grewal — Khanna Publishers</div>
+        <p>The definitive Indian engineering mathematics textbook. Covers all Sem 1 & 2 topics. Every ECE student owns one.</p>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine" style="background:var(--emerald);"></div>
+      <div>
+        <h4>Engineering Physics</h4>
+        <div class="book-auth">M.N. Avadhanulu & P.G. Kshirsagar</div>
+        <p>Aligned perfectly with Indian university syllabi. Covers quantum mechanics, lasers, and semiconductor physics with solved examples.</p>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine" style="background:var(--amber);"></div>
+      <div>
+        <h4>Basic Electrical Engineering</h4>
+        <div class="book-auth">D.C. Kulshreshtha (TMH) · Hayt & Kemmerly</div>
+        <p>Kulshreshtha for Indian syllabus depth; Hayt & Kemmerly for conceptual clarity and solved problems.</p>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine" style="background:var(--rose);"></div>
+      <div>
+        <h4>Let Us C</h4>
+        <div class="book-auth">Yashavant Kanetkar — BPB Publications</div>
+        <p>The most student-friendly C programming book from India. Great exercises, plain language, and perfectly pitched for beginners.</p>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine" style="background:#A78BFA;"></div>
+      <div>
+        <h4>Electronic Devices & Circuit Theory</h4>
+        <div class="book-auth">Boylestad & Nashelsky — Pearson</div>
+        <p>Global standard for BJTs, FETs, and amplifier circuits. Clear derivations with practical circuit examples throughout.</p>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine" style="background:var(--sky);"></div>
+      <div>
+        <h4>Digital Design</h4>
+        <div class="book-auth">M. Morris Mano — Pearson</div>
+        <p>The world's most widely used digital logic textbook. Used both for university exams and GATE ECE preparation.</p>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine" style="background:var(--emerald);"></div>
+      <div>
+        <h4>Network Analysis</h4>
+        <div class="book-auth">M.E. Van Valkenburg — PHI</div>
+        <p>Standard reference for two-port networks, transient analysis, and Laplace applications in circuit theory.</p>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine" style="background:var(--amber);"></div>
+      <div>
+        <h4>Environmental Studies</h4>
+        <div class="book-auth">Erach Bharucha — UGC / Universities Press</div>
+        <p>Official UGC textbook — free PDF legally available on UGC and INFLIBNET websites. Covers all EVS exam topics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="sec" id="roadmap">
+  <div class="sec-hd">
+    <h2>Roadmap for ECE Success</h2>
+    <span class="sec-tag tag-green">4-Year Journey</span>
+  </div>
+
+  <div class="roadmap">
+
+    <div class="rm-item">
+      <div class="rm-node done">01</div>
+      <div class="rm-body">
+        <div class="rm-period">Semester 1–2 · Year 1</div>
+        <h3>Build Unshakeable Foundations</h3>
+        <p>The students who excel at GATE and placements are those who took 1st year seriously. Don't rush — understand maths, physics, and circuits intuitively. Master C programming: it underpins embedded systems, DSP, and operating systems. Simulate circuits before lab day so the equipment makes sense.</p>
+        <div class="rm-tags">
+          <span class="rm-tag">NPTEL Physics & Maths</span>
+          <span class="rm-tag">Daily C coding</span>
+          <span class="rm-tag">Falstad Simulation</span>
+          <span class="rm-tag">Join IEEE Student Chapter</span>
+          <span class="rm-tag">Logisim for DLD</span>
+          <span class="rm-tag">GFG Practice</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-item">
+      <div class="rm-node">02</div>
+      <div class="rm-body">
+        <div class="rm-period">Semester 3–4 · Year 2</div>
+        <h3>Core ECE Deep Dive + First Projects</h3>
+        <p>Signals & Systems, Analog Electronics, and Microprocessors define who you are as an ECE engineer. Build your first real hardware project using Arduino or Raspberry Pi. Participate in Smart India Hackathon and college-level technical events. Start NPTEL certifications — they strengthen your resume from Year 2 onwards.</p>
+        <div class="rm-tags">
+          <span class="rm-tag">Arduino / RPi Projects</span>
+          <span class="rm-tag">Signals & Systems</span>
+          <span class="rm-tag">GATE Prep 2 topics/week</span>
+          <span class="rm-tag">Smart India Hackathon</span>
+          <span class="rm-tag">Python for DSP</span>
+          <span class="rm-tag">IEEE Paper Reading</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-item">
+      <div class="rm-node">03</div>
+      <div class="rm-body">
+        <div class="rm-period">Semester 5–6 · Year 3</div>
+        <h3>Specialise + Internships + Research</h3>
+        <p>Choose your path — VLSI, Embedded Systems, RF/Wireless, Signal Processing, or Telecom. Apply for internships at semiconductor and technology companies. DRDO, ISRO, and CDAC also accept pre-final year interns. Start undergraduate research; even a co-author IEEE conference paper transforms your profile.</p>
+        <div class="rm-tags">
+          <span class="rm-tag">VLSI: Cadence / Synopsys</span>
+          <span class="rm-tag">Internship: TI / STMicro / Qualcomm</span>
+          <span class="rm-tag">NPTEL Certification Courses</span>
+          <span class="rm-tag">Full GATE Mock Tests</span>
+          <span class="rm-tag">IEEE Xplore Paper</span>
+          <span class="rm-tag">GitHub Portfolio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-item">
+      <div class="rm-node">04</div>
+      <div class="rm-body">
+        <div class="rm-period">Semester 7–8 · Year 4</div>
+        <h3>Placements · GATE · Higher Studies</h3>
+        <p>Execute your final project, crack campus placements or GATE for M.Tech/PSU, or prepare for UPSC ESE (Engineering Services). LinkedIn and GitHub should be polished. Apply strategically — mass-apply to IT and selectively target core companies requiring your specialization.</p>
+        <div class="rm-tags">
+          <span class="rm-tag">GATE → IIT M.Tech or PSU</span>
+          <span class="rm-tag">Campus: TCS / Infosys / Intel</span>
+          <span class="rm-tag">Core: Qualcomm / MediaTek / Samsung</span>
+          <span class="rm-tag">UPSC ESE (E&T)</span>
+          <span class="rm-tag">GRE + TOEFL (MS Abroad)</span>
+          <span class="rm-tag">LinkedIn & GitHub ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Career Paths -->
+  <div style="margin-top:3rem;">
+    <div class="sem-label" style="color:var(--emerald);margin-top:0;">🚀 Where ECE Takes You</div>
+    <div class="career-grid">
+      <div class="career-card">
+        <span class="career-emoji">🔬</span>
+        <h4>VLSI / Chip Design</h4>
+        <p>Qualcomm, Intel, TSMC, Samsung Foundry</p>
+      </div>
+      <div class="career-card">
+        <span class="career-emoji">📡</span>
+        <h4>5G / Telecom</h4>
+        <p>Ericsson, Nokia, Jio, Airtel R&D</p>
+      </div>
+      <div class="career-card">
+        <span class="career-emoji">🤖</span>
+        <h4>Embedded & IoT</h4>
+        <p>Bosch, Continental, Texas Instruments</p>
+      </div>
+      <div class="career-card">
+        <span class="career-emoji">🛰️</span>
+        <h4>Defense & Space</h4>
+        <p>ISRO, DRDO, HAL, BARC, BEL</p>
+      </div>
+      <div class="career-card">
+        <span class="career-emoji">🧠</span>
+        <h4>AI / Signal Processing</h4>
+        <p>NVIDIA, Google DeepMind, Adobe</p>
+      </div>
+      <div class="career-card">
+        <span class="career-emoji">🏥</span>
+        <h4>Medical Electronics</h4>
+        <p>GE Healthcare, Siemens Healthineers</p>
+      </div>
+      <div class="career-card">
+        <span class="career-emoji">💹</span>
+        <h4>Tech / Software</h4>
+        <p>FAANG via CS upskilling, FinTech</p>
+      </div>
+      <div class="career-card">
+        <span class="career-emoji">🎓</span>
+        <h4>Research & Academia</h4>
+        <p>IITs, IISc, NTU, NUS, top global labs</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin-bottom:.5rem;">
+    <strong>ECE First Year Hub</strong> · Built for BTech ECE students across India · 2024–25
+  </div>
+  <div>
+    Curated by <a href="https://github.com/shivesh2334-ai" target="_blank">Dr. Shivesh Kumar</a> ·
+    Consultant Cardiologist & Founder, <strong>EMC Digitals</strong> · Dwarka, New Delhi
+  </div>
+  <div style="margin-top:.5rem;font-size:.72rem;color:var(--dimmed);">
+    Always verify content with your university's official syllabus. Resources listed are publicly available free resources.
+  </div>
+</footer>
+
+<!-- AI LOGIC -->
+<script>
+const KNOWLEDGE = {
+  syllabus: {
+    keys: ['syllabus','sem','semester','subjects','course','curriculum','topic','what','chapter','unit'],
+    html: `<h3>📋 1st Year ECE Syllabus — All Indian Universities</h3>
+<p><strong>Semester 1</strong> covers foundational sciences and programming:</p>
+<ul>
+<li><strong>Engineering Mathematics I</strong> — Differential calculus, matrices, eigenvalues, sequences & series</li>
+<li><strong>Engineering Physics</strong> — Quantum mechanics, lasers, fiber optics, semiconductor physics</li>
+<li><strong>Basic Electrical Engineering (BEE)</strong> — KVL/KCL, AC circuits, phasors, transformers, motors</li>
+<li><strong>Programming for Problem Solving (C)</strong> — Data types, functions, pointers, arrays, file handling</li>
+<li><strong>English for Engineers</strong> — Technical writing, presentations, communication skills</li>
+<li><strong>Physics & BEE Lab</strong> — Diode characteristics, RLC circuits, laser experiments</li>
+</ul>
+<p><strong>Semester 2</strong> introduces core ECE fundamentals:</p>
+<ul>
+<li><strong>Engineering Mathematics II</strong> — Multiple integrals, ODEs, Laplace & Fourier transforms</li>
+<li><strong>Basic Electronics Engineering</strong> — Diodes, BJTs, FETs, rectifiers, amplifiers, logic gates</li>
+<li><strong>Digital Logic Design</strong> — Number systems, K-maps, MUX/DEMUX, flip-flops, counters</li>
+<li><strong>Network Analysis</strong> — Mesh/node analysis, two-port parameters, transient response</li>
+<li><strong>Environmental Science</strong> — Ecosystems, pollution, sustainability, Indian environmental laws</li>
+<li><strong>Electronics & C Programming Lab</strong> — Simulation, breadboard, and coding experiments</li>
+</ul>
+<p>⚠️ Exact paper codes and minor topics vary by university (VTU, Anna, JNTU, Mumbai, MAKAUT). Always download your official syllabus PDF from your university website.</p>`
+  },
+  books: {
+    keys: ['book','textbook','reference','author','read','study','material','recommend','which book','what book'],
+    html: `<h3>📚 Recommended Textbooks — 1st Year ECE India</h3>
+<ul>
+<li><strong>Engineering Maths:</strong> B.S. Grewal (Khanna) — the definitive Indian maths bible. Every ECE student has one.</li>
+<li><strong>Engineering Physics:</strong> Avadhanulu & Kshirsagar / Resnick, Halliday & Walker (for deeper theory)</li>
+<li><strong>Basic Electrical Engg:</strong> D.C. Kulshreshtha (TMH) for Indian syllabus; Hayt & Kemmerly for concept depth</li>
+<li><strong>C Programming:</strong> Let Us C by Yashavant Kanetkar — most beginner-friendly; K&R for mastery</li>
+<li><strong>Basic Electronics:</strong> Boylestad & Nashelsky (Pearson) — global standard for devices & circuits</li>
+<li><strong>Digital Logic Design:</strong> Morris Mano (Pearson) — used worldwide and directly aligned with GATE</li>
+<li><strong>Network Analysis:</strong> Van Valkenburg (PHI) — standard for two-port networks and Laplace in circuits</li>
+<li><strong>Environmental Science:</strong> Erach Bharucha — official UGC textbook, free PDF on INFLIBNET</li>
+</ul>
+<p>💡 <strong>Strategy:</strong> Don't buy every book. Pick ONE per subject and go deep. NPTEL lectures + one textbook is the most time-efficient combination for 1st year exams.</p>`
+  },
+  resources: {
+    keys: ['resource','free','online','website','youtube','nptel','link','pdf','note','download','material','where','platform'],
+    html: `<h3>🌐 Best Free Online Resources — ECE 1st Year</h3>
+<ul>
+<li><strong>NPTEL (nptel.ac.in)</strong> — IIT/IISc lecture series with certification exams. The single best free resource in India for ECE.</li>
+<li><strong>Neso Academy (YouTube)</strong> — Indian YouTube channel dedicated to ECE: Digital Electronics, Network Theory, EDC fully covered.</li>
+<li><strong>Khan Academy (khanacademy.org)</strong> — Fill maths and physics gaps before or during 1st year. Free, self-paced, excellent.</li>
+<li><strong>MIT OpenCourseWare (ocw.mit.edu)</strong> — Free lecture notes, assignments, and exams from MIT courses on circuits and signals.</li>
+<li><strong>Falstad Circuit Simulator (falstad.com/circuit)</strong> — Browser-based circuit simulation, zero install. Visualise before lab.</li>
+<li><strong>Tinkercad Circuits (tinkercad.com)</strong> — Simulate Arduino + circuits online. Great for lab preparation.</li>
+<li><strong>Logisim Evolution (GitHub)</strong> — Free digital logic simulator for DLD subject practice.</li>
+<li><strong>GateOverflow (gateoverflow.in)</strong> — GATE ECE previous years with solutions — start from Sem 2 onward.</li>
+<li><strong>GeeksforGeeks (gfg.org)</strong> — C programming, digital logic, DSA with practice problems.</li>
+<li><strong>Electronics Tutorials (electronics-tutorials.ws)</strong> — Text + diagram tutorials on every ECE concept. Great for revision.</li>
+<li><strong>CS50 Harvard (cs50.harvard.edu)</strong> — World's best free intro to C and computer science. Strongly recommended.</li>
+<li><strong>PhET Simulations (phet.colorado.edu)</strong> — Interactive physics and circuit simulations from University of Colorado.</li>
+</ul>`
+  },
+  gate: {
+    keys: ['gate','competitive','exam','psu','iit','mtech','rank','score','prepare','crack'],
+    html: `<h3>🎯 GATE ECE Preparation — Starting from 1st Year</h3>
+<p>The students who crack GATE in 4th year are the ones who built strong fundamentals in 1st and 2nd year — not those who crammed for 6 months.</p>
+<ul>
+<li><strong>Engineering Mathematics (25% in GATE):</strong> Your 1st year maths IS GATE maths. Solve Grewal deeply — don't skip proofs.</li>
+<li><strong>General Aptitude (15%):</strong> Practice verbal and numerical aptitude daily from free apps. Small investment, big return.</li>
+<li><strong>Network Theory:</strong> Core GATE topic — understand it, don't memorise. Van Valkenburg + NPTEL = solid foundation.</li>
+<li><strong>Digital Circuits:</strong> Morris Mano is sufficient. Practice K-maps, flip-flop design, and timing diagrams rigorously.</li>
+<li><strong>Signals & Systems:</strong> Oppenheim & Willsky is the standard. Start in 3rd semester — it needs time to mature.</li>
+<li><strong>Resource:</strong> GateOverflow.in for 15+ years of previous GATE papers with community solutions.</li>
+<li><strong>Timeline:</strong> 60% of syllabus by end of 3rd year; full revision in 4th year; 3 full mock tests before exam.</li>
+<li><strong>PSU Jobs via GATE:</strong> BHEL, BEL, BSNL, NTPC, ONGC, BPCL — all recruit directly through GATE score.</li>
+</ul>
+<p>💡 <strong>Pro Tip:</strong> Appear for NPTEL proctored exam in every subject you take the NPTEL course for. It trains objective problem-solving — exactly the GATE format.</p>`
+  },
+  electronics: {
+    keys: ['electronics','diode','transistor','bjt','fet','mosfet','amplifier','rectifier','semiconductor','gate logic','flip flop','digital'],
+    html: `<h3>🔌 Basic Electronics — Key Topics & How to Master Them</h3>
+<ul>
+<li><strong>PN Junction Diode:</strong> Understand V-I characteristics intuitively — depletion region, barrier potential, forward/reverse bias. Don't memorise: understand why.</li>
+<li><strong>Diode Circuits:</strong> Half-wave & full-wave rectifiers, bridge rectifier, filter capacitors, Zener voltage regulation, clipper and clamper circuits.</li>
+<li><strong>BJT (Bipolar Junction Transistor):</strong> CE, CB, CC configurations, h-parameters, DC biasing (fixed, self-bias, voltage divider), load line analysis.</li>
+<li><strong>FET / MOSFET:</strong> JFET, enhancement MOSFET, depletion MOSFET — drain characteristics, pinch-off, transconductance.</li>
+<li><strong>Amplifiers:</strong> Small-signal models, voltage gain, current gain, input/output impedance, frequency response basics.</li>
+<li><strong>Logic Gates:</strong> AND, OR, NOT, NAND, NOR, XOR, XNOR — truth tables, Boolean expressions, and universal gate properties.</li>
+<li><strong>Boolean Algebra:</strong> De Morgan's theorems, SOP/POS forms, K-map simplification up to 4 variables.</li>
+</ul>
+<p><strong>Best combo:</strong> Boylestad & Nashelsky (book) + Neso Academy (YouTube) + Falstad (simulation). Build the circuit in the simulator before you touch real components in lab.</p>`
+  },
+  maths: {
+    keys: ['math','maths','mathematics','calculus','integral','derivative','matrix','laplace','fourier','differential','eigen','marks','score high'],
+    html: `<h3>📐 Engineering Mathematics — Tips to Score High</h3>
+<ul>
+<li><strong>Understand, don't memorise formulas:</strong> Derivations reveal the logic behind formulas. Memorised formulas disappear under exam stress; understood ones don't.</li>
+<li><strong>B.S. Grewal is your primary text.</strong> Work all solved examples first, then unsolved. The problem types repeat across universities.</li>
+<li><strong>Sem 1 Priority Topics:</strong> Matrices & Eigenvalues (GATE + exams), Taylor/Maclaurin Series, Partial Derivatives (Maxima/Minima problems).</li>
+<li><strong>Sem 2 Priority Topics:</strong> Laplace Transforms (used in Networks too!), Fourier Series, 2nd-order ODEs, Multiple Integrals (line, surface).</li>
+<li><strong>Khan Academy:</strong> Use it for gaps in pre-calculus and calculus intuition. Extremely clear free videos.</li>
+<li><strong>WolframAlpha:</strong> Verify your manually-solved integrals and differential equations. See step-by-step solutions to learn approach.</li>
+<li><strong>Practice schedule:</strong> 5 maths problems daily — even 20 minutes — beats 3-hour weekend sessions for exam retention.</li>
+<li><strong>GATE connection:</strong> Engineering Mathematics is 25% of GATE ECE. Excellence here pays dividends for 3 more years.</li>
+</ul>`
+  },
+  placement: {
+    keys: ['placement','job','company','career','salary','recruit','hire','intern','package','offer','campus'],
+    html: `<h3>💼 ECE Placements & Career Guide</h3>
+<p>ECE graduates are hired across four distinct tracks — know which one you're targeting by 3rd year:</p>
+<ul>
+<li><strong>IT / Mass Recruiters:</strong> TCS, Infosys, Wipro, Cognizant, Tech Mahindra, Capgemini. Focus: DSA, aptitude, communication. CGPA ≥ 6.0 typically required.</li>
+<li><strong>Core Electronics:</strong> Qualcomm, MediaTek, Samsung Semi, Texas Instruments, STMicroelectronics, Analog Devices. Focus: VLSI, embedded C, digital design, signal processing. Highly selective.</li>
+<li><strong>PSUs via GATE:</strong> BHEL, BEL, BSNL, NTPC, ONGC, BPCL, ECIL. Excellent job security + salary. Focus: GATE score + technical written test.</li>
+<li><strong>Defense & Research:</strong> ISRO, DRDO, HAL, BARC, NPOL. Prestigious, serving national interest. Focus: technical depth, GATE/written test, clearances.</li>
+<li><strong>Startups & IoT:</strong> Growing Indian startup ecosystem. Focus: Arduino, ESP32, Python, Linux, rapid prototyping.</li>
+</ul>
+<p><strong>1st Year Actions for Placement Success:</strong></p>
+<ul>
+<li>Learn C and then Python — non-negotiable for any track</li>
+<li>Create GitHub account now — build projects there from Year 1</li>
+<li>CGPA ≥ 7.5 is the filter for most good companies</li>
+<li>Do 1 hardware project per semester — not just theory</li>
+<li>Join IEEE student chapter at your college</li>
+</ul>`
+  },
+  roadmap: {
+    keys: ['roadmap','plan','path','strategy','journey','guide','how to succeed','year plan','what to do'],
+    html: `<h3>🗺️ 4-Year ECE Success Roadmap</h3>
+<ul>
+<li><strong>Year 1 (Sem 1-2):</strong> Build unshakeable foundations. Master maths, physics, and C programming. Understand circuits intuitively using Falstad and Tinkercad. Don't compromise on basics — they compound for 4 years.</li>
+<li><strong>Year 2 (Sem 3-4):</strong> Deep dive into core ECE — Signals & Systems, Analog Electronics, Microprocessors. Build first hardware project (Arduino/RPi). Participate in national hackathons. Start NPTEL certifications.</li>
+<li><strong>Year 3 (Sem 5-6):</strong> Choose specialization (VLSI / Embedded / RF / DSP). Secure an internship at a semiconductor company, DRDO, or ISRO. Start GATE mock tests seriously. Try to publish a conference paper.</li>
+<li><strong>Year 4 (Sem 7-8):</strong> Final project + placements or GATE or GRE (for MS abroad). Apply to 20+ companies strategically. Polish GitHub, LinkedIn, and resume. GATE for PSU jobs or IIT M.Tech.</li>
+<li><strong>Throughout all 4 years:</strong> Maintain CGPA ≥ 7.5. Build projects. Network on LinkedIn. Get 2-3 NPTEL certificates per year. Read one IEEE paper per month from 3rd year.</li>
+</ul>
+<p>🎯 The formula: <strong>Strong theory × Hands-on projects × Early exam prep = Outstanding ECE engineer.</strong> No shortcut — but the compounding is real.</p>`
+  }
+};
+
+function q(text){ document.getElementById('qInput').value = text; ask(); }
+
+function closeAnswer(){
+  document.getElementById('answerPanel').style.display='none';
+}
+
+async function ask(){
+  const raw = document.getElementById('qInput').value.trim();
+  if(!raw) return;
+  const input = raw.toLowerCase();
+
+  const panel = document.getElementById('answerPanel');
+  const body  = document.getElementById('answerBody');
+
+  panel.style.display = 'block';
+  body.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  // Score knowledge base
+  let best = null, bestScore = 0;
+  for(const [key, data] of Object.entries(KNOWLEDGE)){
+    let score = 0;
+    for(const kw of data.keys) if(input.includes(kw)) score += kw.length;
+    if(score > bestScore){ bestScore = score; best = data; }
+  }
+
+  await new Promise(r => setTimeout(r, 700));
+
+  if(best && bestScore > 0){
+    body.classList.remove('fade');
+    body.innerHTML = best.html;
+    void body.offsetWidth;
+    body.classList.add('fade');
+    return;
+  }
+
+  // Call Anthropic API for unknown queries
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system:`You are an expert academic advisor for BTech ECE (Electronics & Communication Engineering) 1st year students in India. Answer questions about university syllabi (VTU, Anna University, JNTU, Mumbai, MAKAUT etc.), textbooks, free resources, study strategies, exam prep, and careers. 
+Format responses in clean HTML using only: <h3>, <ul>, <li>, <p>, <strong>, <a>. Be specific, practical, and concise (under 350 words). Use ▸ bullet style thinking. No markdown, no code blocks — pure HTML only.`,
+        messages:[{role:'user', content: raw}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(i=>i.text||'').join('') || '';
+    if(text){
+      body.innerHTML = text;
+      body.classList.add('fade');
+    } else throw new Error('empty');
+  } catch(e) {
+    body.innerHTML = `<h3>Quick Tip</h3><p>Try one of the quick-search tags above, or ask about: <strong>syllabus</strong>, <strong>books</strong>, <strong>free resources</strong>, <strong>GATE preparation</strong>, <strong>engineering mathematics</strong>, <strong>basic electronics</strong>, <strong>placements</strong>, or the <strong>4-year roadmap</strong>.</p>`;
+    body.classList.add('fade');
+  }
+}
+
+document.getElementById('qInput').addEventListener('keydown', e => {
+  if(e.key==='Enter') ask();
+});
+</script>
+</body>
+</html>
